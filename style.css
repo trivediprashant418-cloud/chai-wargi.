@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+
+body {
+    height: 100vh;
+    overflow-x: hidden;
+    color: white;
+}
+
+/* INTRO SCREEN */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #000000cc, #000000cc),
+                url('img1.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease;
+}
+
+.intro-text {
+    text-align: center;
+    color: #ffd369;
+    font-size: 22px;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+#startBtn {
+    margin-top: 20px;
+    padding: 12px 26px;
+    font-size: 16px;
+    background: transparent;
+    color: #ffd369;
+    border: 2px solid #ffd369;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#startBtn:hover {
+    background: #ffd369;
+    color: black;
+}
+
+/* BACKGROUND SLIDESHOW */
+.slideshow {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    animation: slide 30s infinite;
+    z-index: -3;
+}
+
+@keyframes slide {
+    0%   { background-image: url('img.jpg'); }
+    20%  { background-image: url('img2.jpg'); }
+    40%  { background-image: url('img3.jpg'); }
+    60%  { background-image: url('img4.jpg'); }
+    80%  { background-image: url('img5.jpg'); }
+}
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: -2;
+}
+
+/* CONTENT */
+.content {
+    padding: 50px 20px;
+    max-width: 720px;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    color: #ffd369;
+    margin-bottom: 30px;
+}
+
+/* POEM */
+.poem {
+    font-size: 20px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .poem {
+        font-size: 22px;
+    }
+    h1 {
+        font-size: 26px;
+    }
+}
+
+/* HEARTS */
+.hearts span {
+    position: fixed;
+    bottom: -20px;
+    color: pink;
+    font-size: 18px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Chai Wargi You ☕💛</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="intro">
+    <div class="intro-text">
+        <p>I am not a writer,<br>but I wrote this for you.</p>
+        <button id="startBtn">☕ Tap to Begin</button>
+    </div>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- BACKGROUND SLIDESHOW -->
+<div class="slideshow"></div>
+
+<!-- DARK OVERLAY -->
+<div class="overlay"></div>
+
+<!-- CONTENT -->
+<div class="content">
+    <h1>☕ CHAI WARGI YOU ☕</h1>
+
+    <div class="poem">
+If my life were a cup of chai,
+You’d be the sugar stirred within.
+
+In my endlessly boiling chai,
+You’d be the gentle flame—soft, unseen.
+
+Like morning’s bold ginger chai,
+Waking every sleepy vein,
+And like the pinch of salt after dinner,
+Quietly essential, easing the pain.
+
+Sometimes you taste sweet like khand,
+Sometimes—draped in a pink saree bright—
+You look just like Kashmiri chai,
+Rosy, warm, a perfect sight.
+
+That lovely smile upon your face,
+Makes my heart confess outright—
+“This, right here, is all I need,
+This is where everything feels right.”
+
+Ahh…
+Those dimples resting on your cheeks,
+Addictions we never tried to fight,
+Somehow loving you more than ourselves,
+Every single day, every night.
+
+You are like my chai—
+Sweet like khand,
+Warm like a flame,
+And unmistakably… mine.
+
+<b>You are chai wargi. ☕💛</b>
+    </div>
+</div>
+
+<!-- HEARTS -->
+<div class="hearts"></div>
+
+<!-- SCRIPT -->
+<script>
+/* INTRO + MUSIC */
+const music = document.getElementById("bgMusic");
+const intro = document.getElementById("intro");
+const startBtn = document.getElementById("startBtn");
+
+startBtn.addEventListener("click", () => {
+    music.volume = 0.3;
+    music.play();
+    intro.style.opacity = "0";
+    setTimeout(() => {
+        intro.style.display = "none";
+    }, 1000);
+});
+
+/* HEARTS */
+const hearts = document.querySelector('.hearts');
+setInterval(() => {
+    const heart = document.createElement('span');
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    hearts.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
